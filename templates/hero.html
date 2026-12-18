@@ -1,24 +1,29 @@
 <div class="ew-hero">
   <div class="ew-hero-top">
-    <div>
-      <div class="ew-where">${who} in ${city}, last 12 months</div>
-      <h1 class="ew-big">You could save ₹${potential} a year.</h1>
-      <div class="ew-sub">That's ${pct_bill}% of your electricity bill.
-        ${leak}</div>
+    <div class="ew-hero-text">
+      <span class="ew-chip"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>${who} in ${city} · last 12 months</span>
+      <h1 class="ew-big">You could save <span class="ew-amount">₹${potential}</span> a year.</h1>
+      <div class="ew-sub">That's <b>${pct_bill}%</b> of your electricity bill.</div>
+      ${leak}
     </div>
-    ${score_ring}
+    <div class="ew-score">
+      ${score_ring}
+      <span class="ew-verdict" style="color:${verdict_color};background:${verdict_bg}">${verdict}</span>
+    </div>
   </div>
-  <div class="ew-strip-cap">
-    <span class="t">Your typical day, against today's tariff</span>
-    <span class="ew-key"><span><i style="background:${solar}"></i>Cheaper solar hours</span>
-      <span><i style="background:${peak}"></i>Evening peak, costliest</span>
-      <span><i style="background:${grey}"></i>Normal rate</span></span>
+  <div class="ew-strip-box">
+    <div class="ew-strip-cap">
+      <span class="t">Your typical day, against today's tariff</span>
+      <span class="ew-key"><span><i style="background:${solar}"></i>Cheaper solar hours</span>
+        <span><i style="background:${peak}"></i>Evening peak, costliest</span>
+        <span><i style="background:${grey}"></i>Normal rate</span></span>
+    </div>
+    ${day_strip}
   </div>
-  ${day_strip}
 </div>
 <div class="ew-stats">
-  <div class="ew-stat"><div class="l">Average monthly bill</div><div class="v">₹${avg_bill}</div><div class="d">${kwh_month} kWh a month</div></div>
-  <div class="ew-stat"><div class="l">Next 7 days (forecast)</div><div class="v">${fc_kwh} kWh</div><div class="d">about ₹${fc_cost}</div></div>
-  <div class="ew-stat"><div class="l">Used in peak hours</div><div class="v">${peak_share}%</div><div class="d">of all your electricity</div></div>
-  <div class="ew-stat"><div class="l">Carbon footprint</div><div class="v">${co2_t} t CO₂</div><div class="d">per year</div></div>
+  <div class="ew-stat"><span class="ic" style="background:#E8F4EC;color:#2E8A4C">₹</span><div class="l">Average monthly bill</div><div class="v">₹${avg_bill}</div><div class="d">${kwh_month} kWh a month</div></div>
+  <div class="ew-stat"><span class="ic" style="background:#E2F2F7;color:#1D86A6"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 17l6-6 4 4 7-8" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="l">Next 7 days (forecast)</div><div class="v">${fc_kwh} kWh</div><div class="d">about ₹${fc_cost}</div></div>
+  <div class="ew-stat"><span class="ic" style="background:#FBE7E5;color:#D2453A"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span><div class="l">Used in peak hours</div><div class="v">${peak_share}%</div><div class="d">of all your electricity</div></div>
+  <div class="ew-stat"><span class="ic" style="background:#FBF0DC;color:#C27C0E"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l7-7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="l">Carbon footprint</div><div class="v">${co2_t} t CO₂</div><div class="d">per year</div></div>
 </div>
