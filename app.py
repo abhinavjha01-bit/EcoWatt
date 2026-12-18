@@ -73,8 +73,9 @@ def setup_bar_inner():
         if src == "My meter CSV":
             up = st.file_uploader("Upload a CSV with a timestamp column and a kWh column (appliance columns optional)",
                                   type="csv", key="bar_up")
-            if up is not None:
+            if up is not None and up.getvalue() != cfg["upload"]:
                 cfg["upload"], cfg["upload_name"] = up.getvalue(), up.name
+                changed = True
             if cfg["upload"] is None:
                 st.info("Upload your CSV above. Not sure of the format? Switch to Demo data, then download its CSV from Settings.")
             else:
