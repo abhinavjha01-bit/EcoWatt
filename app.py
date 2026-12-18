@@ -59,15 +59,15 @@ def setup_bar(page_key: str):
 
 
 def setup_bar_inner():
-    with st.container(border=True):
-        c1, c2, c3, c4 = st.columns([1.5, 1, 1.3, 1.1], vertical_alignment="bottom")
+    with st.container(border=True, key="setup_box"):
+        c1, c2, c3, c4 = st.columns([1.45, 0.95, 1.5, 1.0], vertical_alignment="bottom")
         with c1:
-            who = extras._seg("I want to check my", ["Home", "Office", "Factory"], WHO[cfg["profile"]], "bar_who")
-        city = c2.selectbox("City", list(data.CITIES), index=list(data.CITIES).index(cfg["city"]), key="bar_city")
+            who = extras._seg(":material/apartment: I want to check my", ["Home", "Office", "Factory"], WHO[cfg["profile"]], "bar_who")
+        city = c2.selectbox(":material/location_on: City", list(data.CITIES), index=list(data.CITIES).index(cfg["city"]), key="bar_city")
         with c3:
-            src = extras._seg("Using", ["Demo data", "My meter CSV"], cfg["source"], "bar_src")
+            src = extras._seg(":material/database: Using", ["Demo data", "My meter CSV"], cfg["source"], "bar_src")
         langs = list(coach.LANGS)
-        lang = c4.selectbox("Language", langs, index=langs.index(cfg["lang"]), key="bar_lang")
+        lang = c4.selectbox(":material/translate: Language", langs, index=langs.index(cfg["lang"]), key="bar_lang")
         changed = (PROFILE_OF[who], city, src, lang) != (cfg["profile"], cfg["city"], cfg["source"], cfg["lang"])
         cfg.update(profile=PROFILE_OF[who], city=city, source=src, lang=lang)
         if src == "My meter CSV":
@@ -188,23 +188,28 @@ TOPICS = [
 def page_home():
     theme("home")
     quick_strip()
-    st.markdown(templates.html("welcome"), unsafe_allow_html=True)
-    _, mid, _ = st.columns([1, 3, 1])
-    with mid:
-        with st.container(key="hsearch"):
-            q = st.text_input("Search", placeholder="Search a topic: AC, solar, standby, washing machine, quiz…",
-                              label_visibility="collapsed")
-        if q:
-            ql = q.lower()
-            hit = next((k for words, k in SEARCH if any(w in ql for w in words)), None)
-            if hit:
-                st.switch_page(P[hit])
-            st.warning("No match. Try a word like AC, bill, solar, waste or quiz.")
-        b1, b2 = st.columns(2)
-        if b1.button("Check my bill", type="primary", width="stretch"):
-            st.switch_page(P["usage"])
-        if b2.button("Find wasted power", type="primary", width="stretch"):
-            st.switch_page(P["waste"])
+    with st.container(key="hero_box"):
+        st.markdown(templates.html("welcome"), unsafe_allow_html=True)
+        _, mid, _ = st.columns([1, 3, 1])
+        with mid:
+            with st.container(key="hsearch"):
+                search_kw = dict(placeholder="Search a topic: AC, solar, standby, washing machine, quiz…",
+                                 label_visibility="collapsed")
+                try:
+                    q = st.text_input("Search", icon=":material/search:", **search_kw)
+                except TypeError:   # older Streamlit without the icon option
+                    q = st.text_input("Search", **search_kw)
+            if q:
+                ql = q.lower()
+                hit = next((k for words, k in SEARCH if any(w in ql for w in words)), None)
+                if hit:
+                    st.switch_page(P[hit])
+                st.warning("No match. Try a word like AC, bill, solar, waste or quiz.")
+            b1, b2 = st.columns(2)
+            if b1.button("Check my bill", type="primary", width="stretch", key="hero_bill", icon=":material/receipt_long:"):
+                st.switch_page(P["usage"])
+            if b2.button("Find wasted power", type="primary", width="stretch", key="hero_waste", icon=":material/bolt:"):
+                st.switch_page(P["waste"])
 
     st.markdown(templates.html("section_title", title="Set up"), unsafe_allow_html=True)
     setup_bar_inner()
@@ -218,7 +223,10 @@ def page_home():
     st.markdown(templates.html("section_title", title="Your energy snapshot"), unsafe_allow_html=True)
     st.markdown(templates.html(
         "hero", who=who, city=city, potential=f"{potential:,.0f}", pct_bill=f"{pct_bill:.0f}",
-        leak=f"The biggest leak: <b>{top['title'].lower()}</b>." if top else "",
+        leak=(f"<div class='ew-leak'><b>Biggest leak:</b> {top['title'].lower()}</div>" if top else ""),
+        verdict=("Efficient" if score >= 75 else "Room to improve" if score >= 55 else "Wasting a lot"),
+        verdict_color=(ui.TEAL if score >= 75 else "#93600A" if score >= 55 else ui.PEAK),
+        verdict_bg=("#E3F3F1" if score >= 75 else "#FBF0DC" if score >= 55 else "#FBE7E5"),
         score_ring=ui.score_ring(score), solar=ui.SOLAR, peak=ui.PEAK, grey=ui.GREY,
         day_strip=ui.day_strip(typical_day, mults, pd.Timestamp.now().hour),
         avg_bill=f"{avg_bill:,.0f}", kwh_month=f"{avg_kwh_month:,.0f}", fc_kwh=f"{fc['forecast'].sum():,.0f}",
@@ -229,12 +237,16 @@ def page_home():
 
     # ---- explore topics
     st.markdown(templates.html("section_title", title="Explore"), unsafe_allow_html=True)
+    topic_css = "".join(f".stApp .st-key-topic_{i} {{ --tc: {art.THEMES[k][0]}; --tc-soft: {art.THEMES[k][1]}; }}"
+                        for i, (_, _, k) in enumerate(TOPICS))
+    st.markdown(f"<style>{topic_css}</style>", unsafe_allow_html=True)
     for row in range(0, len(TOPICS), 4):
-        cols = st.columns(4, gap="small")
+        cols = st.columns(4, gap="medium")
         for i, (col, (t, d, k)) in enumerate(zip(cols, TOPICS[row:row + 4])):
             with col.container(border=True, key=f"topic_{row + i}"):
-                st.markdown(templates.html("topic", title=t, text=d), unsafe_allow_html=True)
-                st.page_link(P[k], label="View more")
+                st.markdown(templates.html("topic", title=t, text=d, soft=art.THEMES[k][1], picture=art.picture(k)),
+                            unsafe_allow_html=True)
+                st.page_link(P[k], label="View more", icon=":material/arrow_forward:")
 
     # ---- features
     st.markdown(templates.html("section_title", title="Features"), unsafe_allow_html=True)
@@ -264,8 +276,9 @@ def page_home():
     cols = st.columns(4, gap="small")
     for i, (col, (k, t, d)) in enumerate(zip(cols, must)):
         with col.container(border=True, key=f"topic_m{i}"):
-            st.markdown(templates.html("topic", title=t, text=d), unsafe_allow_html=True)
-            st.page_link(P[k], label="Open")
+            st.markdown(templates.html("topic", title=t, text=d, soft=art.THEMES[k][1], picture=art.picture(k)),
+                        unsafe_allow_html=True)
+            st.page_link(P[k], label="Open", icon=":material/arrow_forward:")
 
 
 def page_usage():
