@@ -51,3 +51,61 @@ svg[aria-label^="Efficiency"] text { fill: var(--dark-text); }
 [data-testid="stPlotlyChart"] .cbaxis text, [data-testid="stPlotlyChart"] text.bartext { fill: var(--dark-text) !important; }
 [data-testid="stPlotlyChart"] .gridlayer path, [data-testid="stPlotlyChart"] .zerolinelayer path { stroke: var(--dark-line) !important; }
 .ew-bart svg > circle:nth-of-type(-n+2) { opacity: .18; }
+.st-key-hero_box, .st-key-setup_box {
+  background: var(--dark-surface) !important;
+  border-color: var(--dark-line) !important;
+}
+.st-key-hsearch [data-testid="stTextInputRootElement"], .st-key-hsearch div[data-baseweb="input"] {
+  background: var(--dark-bg) !important;
+  border-color: var(--dark-line) !important;
+}
+.stApp .st-key-hero_waste button { background: transparent !important; }
+.ew-hero, .ew-score, .ew-strip-box, .ew-stats .ew-stat {
+  background: var(--dark-surface) !important;
+  border-color: var(--dark-line) !important;
+}
+.ew-key > span { background: var(--dark-bg); }
+[class*="st-key-topic_"] { background: var(--dark-surface) !important; border-color: var(--dark-line) !important; }
+div[data-testid="stMetric"] { background: var(--dark-surface) !important; }
+.ew-find .fix { background: var(--dark-bg); }
+.stButton button:not([data-testid="stBaseButton-primary"]) { background: var(--dark-surface) !important; }
+[data-testid="stChatMessage"] { background: var(--dark-surface) !important; }
+
+/* Readable alerts (warning / info / success / error boxes) in dark mode */
+.stApp [data-testid="stAlertContainer"] { border: 1px solid var(--dark-line) !important; }
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) { background: rgba(233, 161, 0, .16) !important; }
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"])    { background: rgba(59, 130, 196, .18) !important; }
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) { background: rgba(46, 138, 76, .20) !important; }
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"])   { background: rgba(210, 69, 58, .20) !important; }
+.stApp [data-testid="stAlertContainer"] p, .stApp [data-testid="stAlertContainer"] li,
+.stApp [data-testid="stAlertContainer"] b, .stApp [data-testid="stAlertContainer"] strong,
+.stApp [data-testid="stAlertContainer"] span { color: var(--dark-text) !important; }
+
+/* Readable change pills under numbers (e.g. "343 kWh (188 used so far)") */
+.stApp div[data-testid="stMetricDelta"] { background: rgba(255, 255, 255, .08) !important; }
+.stApp div[data-testid="stMetricDelta"], .stApp div[data-testid="stMetricDelta"] div,
+.stApp div[data-testid="stMetricDelta"] p { color: var(--dark-text) !important; }
+.stApp div[data-testid="stMetricDelta"] svg { fill: var(--dark-text) !important; }
+
+/* Light tags that need dark text */
+.ew-leak { background: rgba(210, 69, 58, .20) !important; color: #F6B5AE !important; }
+.ew-leak b { color: #F6B5AE !important; }
+.ew-chip { background: rgba(46, 138, 76, .22) !important; color: #9FE0B5 !important; }
+.ew-move .from { background: rgba(210, 69, 58, .22) !important; color: #F6B5AE !important; }
+.ew-move .to { background: rgba(46, 138, 76, .22) !important; color: #9FE0B5 !important; }
+.ew-move .s, .ew-verdict { background: rgba(255, 255, 255, .08) !important; color: var(--dark-text) !important; }
+[class*="st-key-topic_"] a { background: rgba(255, 255, 255, .08) !important; }
+[class*="st-key-topic_"] a p, [class*="st-key-topic_"] a [data-testid="stIconMaterial"] { color: var(--dark-text) !important; }
+div[data-testid="stMetricValue"], div[data-testid="stMetricValue"] p { color: var(--dark-text) !important; }
+.stApp h4 { color: var(--dark-text) !important; }
+
+/* Ask page in dark mode */
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]),
+[data-testid="stChatMessage"]:has([data-testid*="AvatarUser"]) { background: rgba(176, 68, 123, .22) !important; }
+[data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li, [data-testid="stChatMessage"] strong { color: var(--dark-text) !important; }
+[data-testid="stBottom"], [data-testid="stBottom"] > div, [data-testid="stBottomBlockContainer"] { background: var(--dark-bg) !important; }
+[data-testid="stChatInput"], [data-testid="stChatInput"] > div { background: var(--dark-surface) !important; border-color: var(--dark-line) !important; }
+[data-testid="stChatInput"] textarea { background: transparent !important; color: var(--dark-text) !important; }
+
+/* Footer link icons */
+.st-key-footer [data-testid="stIconMaterial"] { color: var(--dark-muted) !important; }
