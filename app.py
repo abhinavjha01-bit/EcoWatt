@@ -688,11 +688,12 @@ P = dict(
     scheduler=st.Page(page_scheduler, icon=":material/schedule:", title="Scheduler", url_path="scheduler"),
     whatif=st.Page(page_whatif, icon=":material/tune:", title="What-if", url_path="what-if"),
     plan=st.Page(page_plan, icon=":material/checklist:", title="Saving plan", url_path="saving-plan"),
+    ask=st.Page(page_ask, icon=":material/chat:", title="Ask", url_path="ask"),
     live=st.Page(page_live, icon=":material/speed:", title="Live", url_path="live"),
     settings=st.Page(page_settings, icon=":material/settings:", title="Settings", url_path="settings"),
 )
 GROUPS = {"": [P["home"]], "Analyse": [P["usage"], P["appliances"], P["forecast"], P["waste"]],
-          "Save money": [P["scheduler"], P["whatif"], P["plan"]],
+          "Save money": [P["scheduler"], P["whatif"], P["plan"]], "Ask": [P["ask"]],
           "Tools": [P["live"], P["settings"]]}
 try:
     nav = st.navigation(GROUPS, position="top")
