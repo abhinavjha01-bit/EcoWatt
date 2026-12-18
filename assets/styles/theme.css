@@ -1,0 +1,9 @@
+/* Each page sets --accent, --accent-soft and --accent-deep to its own colour (see core/art.py). */
+button[data-testid="stBaseButton-primary"] { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important; }
+button[data-testid="stBaseButton-primary"]:hover { background: var(--accent-deep) !important; }
+button[data-variant="segmented_control"][aria-checked="true"], button[data-variant="pills"][aria-checked="true"],
+[data-testid="stBaseButton-segmented_controlActive"], [data-testid="stBaseButton-pillsActive"] {
+  color: var(--accent-deep) !important; border-color: var(--accent) !important; background: var(--accent-soft) !important; }
+[data-baseweb="slider"] [role="slider"] { background: var(--accent) !important; }
+[data-testid="stCheckbox"] label span[aria-checked="true"], [data-baseweb="checkbox"] input:checked + div { background: var(--accent) !important; border-color: var(--accent) !important; }
+div[data-testid="stMetric"] { border-top: 3px solid var(--accent); }

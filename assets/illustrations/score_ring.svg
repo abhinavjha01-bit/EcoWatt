@@ -1,0 +1,7 @@
+<svg width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Efficiency score ${score} out of 100, ${verdict}">
+<circle cx="75" cy="75" r="${r}" fill="none" stroke="${track}" stroke-width="12"/>
+<circle cx="75" cy="75" r="${r}" fill="none" stroke="${color}" stroke-width="12" stroke-linecap="round"
+  stroke-dasharray="${dash}" transform="rotate(-90 75 75)"/>
+<text x="75" y="76" text-anchor="middle" font-family="Nunito, Nunito, system-ui, sans-serif" font-weight="800" font-size="40" fill="${ink}">${score}</text>
+<text x="75" y="98" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-size="12" fill="${slate}">efficiency</text>
+</svg>

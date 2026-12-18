@@ -1,0 +1,53 @@
+/* Dark mode. Loaded on top of main.css when dark mode is switched on in Settings. */
+:root {
+  --dark-bg: #0E1621;
+  --dark-surface: #172330;
+  --dark-line: #2B3B4B;
+  --dark-text: #E7EEF5;
+  --dark-muted: #A9B8C6;
+}
+
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] { background: var(--dark-bg); color: var(--dark-text); }
+header[data-testid="stHeader"] { background: var(--dark-surface); border-bottom-color: var(--dark-line); }
+header[data-testid="stHeader"] a, header[data-testid="stHeader"] a span, header[data-testid="stHeader"] button,
+header[data-testid="stHeader"] button span { color: var(--dark-text) !important; }
+[data-baseweb="popover"] ul, [data-baseweb="popover"] li, [data-baseweb="popover"] a, [data-baseweb="menu"] { background: var(--dark-surface) !important; color: var(--dark-text) !important; }
+.stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp label, .stApp li,
+.stApp [data-testid="stMarkdownContainer"] p, .stApp [data-testid="stWidgetLabel"] p { color: var(--dark-text); }
+.stApp [data-testid="stCaptionContainer"], .stApp [data-testid="stCaptionContainer"] p { color: var(--dark-muted); }
+div[data-testid="stVerticalBlockBorderWrapper"], div[data-testid="stMetric"], [data-testid="stPlotlyChart"],
+.ew-hero, .ew-stats, .ew-find, .ew-move, .ew-step, [data-testid="stExpander"] details {
+  background: var(--dark-surface) !important; border-color: var(--dark-line) !important; }
+.ew-stat { border-left-color: var(--dark-line); }
+div[data-testid="stMetricValue"], div[data-testid="stMetricValue"] div, .ew-big, .ew-stat .v, .ew-find h4, .ew-find .amt,
+.ew-move .n, .ew-welcome h1, .ew-sec, .ew-topic, .ew-strip-cap .t, .ew-step b, .ew-find .fix, .ew-footer .brand { color: var(--dark-text) !important; }
+.ew-sub, .ew-sub b, .ew-where, .ew-stat .l, .ew-stat .d, .ew-find p, .ew-find .amt small, .ew-topic-d, .ew-meta, .ew-meta b,
+.ew-key, .ew-welcome p, .ew-footer p, .ew-move .s, .ew-step, div[data-testid="stMetricLabel"] p { color: var(--dark-muted) !important; }
+.ew-banner { background: var(--dark-surface) !important; border: 1px solid var(--dark-line); }
+.ew-banner h2 { color: var(--dark-text) !important; }
+.ew-banner p { color: var(--dark-muted); opacity: 1; }
+.ew-bhow { background: var(--dark-bg); color: var(--dark-text); }
+.ew-fcard .t { color: var(--dark-text) !important; }
+.st-key-footer { background: var(--dark-surface) !important; }
+[data-baseweb="select"] > div, [data-baseweb="input"], [data-baseweb="base-input"], [data-baseweb="textarea"],
+.stApp input, .stApp textarea { background: var(--dark-bg) !important; color: var(--dark-text) !important; border-color: var(--dark-line) !important; }
+.stApp [data-baseweb="select"] span, .stApp [data-baseweb="select"] div { color: var(--dark-text); }
+button[data-variant="segmented_control"], button[data-variant="pills"], [data-testid="stBaseButton-secondary"],
+.stButton button:not([data-testid="stBaseButton-primary"]) { background: var(--dark-surface) !important; color: var(--dark-text) !important; border-color: var(--dark-line) !important; }
+.stDownloadButton button { background: var(--teal) !important; }
+[data-testid="stFileUploaderDropzone"] { background: var(--dark-surface); }
+.stApp button[data-variant="segmented_control"][aria-checked="true"], .stApp button[data-variant="pills"][aria-checked="true"] {
+  background: var(--accent) !important; color: #fff !important; border-color: var(--accent) !important; }
+.stApp button[data-variant="segmented_control"][aria-checked="true"] *, .stApp button[data-variant="pills"][aria-checked="true"] * { color: #fff !important; }
+.stApp [data-baseweb="select"] > div > div, .stApp [data-baseweb="select"] svg { background: transparent !important; color: var(--dark-text) !important; fill: var(--dark-text); }
+.stApp input::placeholder, .stApp textarea::placeholder { color: var(--dark-muted) !important; opacity: 1; }
+svg[aria-label^="Efficiency"] text { fill: var(--dark-text); }
+.stApp [data-baseweb="select"] > div * { background-color: transparent !important; }
+[data-testid="stPlotlyChart"] .main-svg { background: transparent !important; }
+[data-testid="stPlotlyChart"] rect.bg { fill: transparent !important; }
+[data-testid="stPlotlyChart"] .xtick text, [data-testid="stPlotlyChart"] .ytick text, [data-testid="stPlotlyChart"] .gtitle,
+[data-testid="stPlotlyChart"] .legendtext, [data-testid="stPlotlyChart"] .xtitle, [data-testid="stPlotlyChart"] .ytitle,
+[data-testid="stPlotlyChart"] .y2title, [data-testid="stPlotlyChart"] .annotation-text, [data-testid="stPlotlyChart"] .cbtitle text,
+[data-testid="stPlotlyChart"] .cbaxis text, [data-testid="stPlotlyChart"] text.bartext { fill: var(--dark-text) !important; }
+[data-testid="stPlotlyChart"] .gridlayer path, [data-testid="stPlotlyChart"] .zerolinelayer path { stroke: var(--dark-line) !important; }
+.ew-bart svg > circle:nth-of-type(-n+2) { opacity: .18; }

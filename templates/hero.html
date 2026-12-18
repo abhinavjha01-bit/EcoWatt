@@ -1,0 +1,24 @@
+<div class="ew-hero">
+  <div class="ew-hero-top">
+    <div>
+      <div class="ew-where">${who} in ${city}, last 12 months</div>
+      <h1 class="ew-big">You could save ₹${potential} a year.</h1>
+      <div class="ew-sub">That's ${pct_bill}% of your electricity bill.
+        ${leak}</div>
+    </div>
+    ${score_ring}
+  </div>
+  <div class="ew-strip-cap">
+    <span class="t">Your typical day, against today's tariff</span>
+    <span class="ew-key"><span><i style="background:${solar}"></i>Cheaper solar hours</span>
+      <span><i style="background:${peak}"></i>Evening peak, costliest</span>
+      <span><i style="background:${grey}"></i>Normal rate</span></span>
+  </div>
+  ${day_strip}
+</div>
+<div class="ew-stats">
+  <div class="ew-stat"><div class="l">Average monthly bill</div><div class="v">₹${avg_bill}</div><div class="d">${kwh_month} kWh a month</div></div>
+  <div class="ew-stat"><div class="l">Next 7 days (forecast)</div><div class="v">${fc_kwh} kWh</div><div class="d">about ₹${fc_cost}</div></div>
+  <div class="ew-stat"><div class="l">Used in peak hours</div><div class="v">${peak_share}%</div><div class="d">of all your electricity</div></div>
+  <div class="ew-stat"><div class="l">Carbon footprint</div><div class="v">${co2_t} t CO₂</div><div class="d">per year</div></div>
+</div>
