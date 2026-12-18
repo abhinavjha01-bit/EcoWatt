@@ -41,8 +41,8 @@ CSS = templates.css("main")
 def register_plotly():
     t = go.layout.Template()
     t.layout = go.Layout(
-        font=dict(family=f"{FONT_BODY}, sans-serif", color=INK, size=13),
-        title=dict(font=dict(family=f"{FONT_HEAD}, sans-serif", size=16, color=INK), x=0.01, xanchor="left"),
+        font=dict(family=f"{FONT_BODY}, sans-serif", color=INK, size=15),
+        title=dict(font=dict(family=f"{FONT_HEAD}, sans-serif", size=18, color=INK), x=0.01, xanchor="left"),
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         colorway=[TEAL, SOLAR, PEAK, SKY, GREY, "#7C5CBF", "#2BA889", "#C2410C", "#64748B", "#0EA5E9", "#A16207"],
         xaxis=dict(gridcolor=MIST, linecolor=MIST, zeroline=False, tickfont=dict(color=SLATE)),
