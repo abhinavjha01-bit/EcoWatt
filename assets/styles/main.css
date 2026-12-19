@@ -560,3 +560,14 @@ div[data-testid="stMetricValue"], div[data-testid="stMetricValue"] p { color: va
 @media (prefers-reduced-motion: reduce) {
   div[data-testid="stMetric"], .ew-find, .stButton button { transition: none !important; }
 }
+
+/* Number boxes in narrow columns: let labels wrap and shrink the number to fit */
+div[data-testid="stMetric"] { container-type: inline-size; }
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] *,
+[data-testid="stMetricDelta"], [data-testid="stMetricDelta"] * {
+  white-space: normal !important; overflow: visible !important; text-overflow: clip !important;
+}
+div[data-testid="stMetricValue"], div[data-testid="stMetricValue"] p, div[data-testid="stMetricValue"] div {
+  font-size: min(1.9rem, 21cqi) !important; white-space: nowrap !important;
+  overflow: visible !important; text-overflow: clip !important;
+}
